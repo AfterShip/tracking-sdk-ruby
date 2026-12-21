@@ -38,7 +38,7 @@ Before you begin to integrate:
 
 ### API and SDK Version
 
-- SDK Version: 15.0.0
+- SDK Version: 15.0.1
 - API Version: 2026-07
 ## Quick Start
 
@@ -50,7 +50,7 @@ gem install aftership-tracking-sdk
 Or add a line to your Gemfile
 
 ```bash
-gem 'aftership-tracking-sdk', '~> 15.0.0'
+gem 'aftership-tracking-sdk', '~> 15.0.1'
 ```
 
 ## Constructor
