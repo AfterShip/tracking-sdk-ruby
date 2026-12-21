@@ -97,6 +97,24 @@ module AftershipAPI
     def domain=(domain)
       @domain = domain.sub(/\/+\z/, '')
     end
+
+    # Used by inspect, p, pp and irb. as_api_key and as_api_secret are shown as
+    # "[REDACTED]" when set; read them with the accessors.
+    def inspect
+      vars = instance_variables.map do |name|
+        value = instance_variable_get(name)
+        if [:@as_api_key, :@as_api_secret].include?(name) && !value.to_s.empty?
+          "#{name}=\"[REDACTED]\""
+        elsif name == :@proxy && value.is_a?(String) && (at = value.rindex('@'))
+          scheme_end = value.index('://')
+          prefix = scheme_end && scheme_end < at ? value[0, scheme_end + 3] : ''
+          "#{name}=#{(prefix + '[REDACTED]' + value[at..-1]).inspect}"
+        else
+          "#{name}=#{value.inspect}"
+        end
+      end
+      "#{to_s.chomp('>')} #{vars.join(', ')}>"
+    end
   
     def check
       fail ApiError.new(:error_code => INVALID_OPTION, :message => "Invalid authentication type: #{authentication_type}") unless [AUTHENTICATION_TYPE_API_KEY, AUTHENTICATION_TYPE_AES, AUTHENTICATION_TYPE_RSA].include?(authentication_type)
