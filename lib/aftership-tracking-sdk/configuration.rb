@@ -105,6 +105,10 @@ module AftershipAPI
         value = instance_variable_get(name)
         if [:@as_api_key, :@as_api_secret].include?(name) && !value.to_s.empty?
           "#{name}=\"[REDACTED]\""
+        elsif name == :@proxy && value.is_a?(String) && (at = value.rindex('@'))
+          scheme_end = value.index('://')
+          prefix = scheme_end && scheme_end < at ? value[0, scheme_end + 3] : ''
+          "#{name}=#{(prefix + '[REDACTED]' + value[at..-1]).inspect}"
         else
           "#{name}=#{value.inspect}"
         end
